@@ -1,16 +1,19 @@
 import os
 import pytest
 import requests
+from dotenv import load_dotenv
+load_dotenv()
 from langchain_openai import ChatOpenAI
 from ragas import SingleTurnSample
 from ragas.llms import LangchainLLMWrapper
 from ragas.metrics import LLMContextPrecisionWithoutReference
 
+@pytest.mark.skipif(not os.getenv('OPENAI_API_KEY'), reason='OPENAI_API_KEY not set')
 @pytest.mark.asyncio
 async def test_context_precision():
 
 
-    os.environ["OPENAI_API_KEY"] = "add_your_openai_api_key"
+    # os.environ["OPENAI_API_KEY"] = "add_your_openai_api_key"
 
     llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
 
