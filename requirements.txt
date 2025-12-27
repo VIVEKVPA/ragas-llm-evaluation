@@ -1,0 +1,6 @@
+pytest
+langchain-openai
+requests
+ragas == 0.2.13
+python-dotenv
+pytest-asyncio
