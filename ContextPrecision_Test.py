@@ -10,15 +10,9 @@ from ragas.metrics import LLMContextPrecisionWithoutReference
 
 @pytest.mark.skipif(not os.getenv('OPENAI_API_KEY'), reason='OPENAI_API_KEY not set')
 @pytest.mark.asyncio
-async def test_context_precision():
+async def test_context_precision(llm_wrapper):
 
-
-    # os.environ["OPENAI_API_KEY"] = "add_your_openai_api_key"
-
-    llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
-
-    ragas_llm = LangchainLLMWrapper(llm)
-    context_precision = LLMContextPrecisionWithoutReference(llm=ragas_llm)
+    context_precision = LLMContextPrecisionWithoutReference(llm=llm_wrapper)
     question = "How many articles are there in the Selenium webdriver python course?"
     url = "https://rahulshettyacademy.com/rag-llm/ask"
     response_dict = requests.post(url,

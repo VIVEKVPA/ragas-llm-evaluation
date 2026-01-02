@@ -1,6 +1,8 @@
-pytest
-langchain-openai
-requests
+pytest~=9.0.2
+langchain-openai~=1.1.6
+requests~=2.32.5
 ragas == 0.2.13
-python-dotenv
+python-dotenv~=1.2.1
 pytest-asyncio
+langchain-community~=0.4.1
+nltk~=3.9.2
